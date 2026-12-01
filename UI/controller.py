@@ -6,7 +6,15 @@ class Controller:
         self._model = model
 
     def handleCreateGraph(self, e):
-        pass
+        grafo = self._model.createGraph(e)
+
+        self._view._lst_result.controls.clear() #svuoto la lista
+        self._view._lst_result.controls.append(ft.Text(f"{grafo}"))
+        self._view.update_page()
+
+        top_collabs = self._model.getTopCollaborations()
+        for collab in top_collabs:
+            self._view._lst_result.controls.append(ft.Text(f"{collab}"))
 
     def handleConnectedComponent(self, e):
         pass
