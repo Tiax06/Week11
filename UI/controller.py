@@ -6,7 +6,7 @@ class Controller:
         self._model = model
 
     def handleCreateGraph(self, e):
-        grafo = self._model.createGraph(e)
+        grafo = self._model.createGraph()
 
         self._view._lst_result.controls.clear() #svuoto la lista
         self._view._lst_result.controls.append(

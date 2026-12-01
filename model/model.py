@@ -31,7 +31,7 @@ class Model:
 
         return self._grafo
 
-    def createGraphWithSimpleSQL(self, e):
+    def createGraphWithSimpleSQL(self):
         if len(self._lista_autori) != 0: #evita di ripetere le operazioni(di rileggere la lista)
             pass #in questo caso non faccio niente
         else:

@@ -5,6 +5,10 @@ class Collaboration:
     a2 : Author
     p : int
 
+    def __init__(self, a1, a2, p):
+        self.a1 = a1
+        self.a2 = a2
+        self.p = p
 
     def __str__(self):
         return f"{self.a1} - {self.a2} - {self.p}"
