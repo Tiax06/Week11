@@ -8,7 +8,7 @@ class Model:
         self._grafo = None #inizializzo il grafo
 
 
-    def createGraph(self, e):
+    def createGraph(self):
         if len(self._lista_autori) != 0: #evita di ripetere le operazioni(di rileggere la lista)
             pass #in questo caso non faccio niente
         else:
@@ -83,7 +83,7 @@ class Model:
 
         return top_collabs
 
-    def get_autorships(self):
+    def get_authorships(self):
         rows = DAO.read_all_authorships()
         for row in rows:
             publication_id = row["publication_id"]
