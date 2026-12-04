@@ -89,3 +89,27 @@ class Model:
             publication_id = row["publication_id"]
             author_id = row["author_id"]
             print(f"{publication_id}\t{author_id}")
+
+    #all'esame questa scorciatoia non la potrò usare perchè mi chiederanno magari di prendere determinati nodi e networkx non lo sa fare
+    def calcolaComponenteConnessa(self, nodo_sorgente):
+
+        albero = nx.dfs_tree(self._grafo, nodo_sorgente) #resituisce una visita ad "albero"
+        return albero
+
+
+    #quindi dovrò usare una funzione simile a questa(cambia in base al testo, ecc)
+    def visita_in_profondita_ricorsiva(self, nodo_sorgente):
+
+        visitati = set() #insieme che uso per tenere traccia dei nodi già visitati
+        elenco_nodi = [] #lista che terrà in ordine i nodi dell'albero di visita
+
+        def ricorsione(nodo):
+
+            visitati.add(nodo)
+            elenco_nodi.append(nodo)
+            for vicino in self._grafo.neighbors(nodo):
+                if vicino not in visitati:
+                    ricorsione(vicino)
+
+        ricorsione(nodo_sorgente) #faccio partire la ricorsione
+        return elenco_nodi
